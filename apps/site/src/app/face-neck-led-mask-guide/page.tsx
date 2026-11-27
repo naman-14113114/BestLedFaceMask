@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { AdvertorialSeo } from "@/components/seo/AdvertorialSeo";
-import { advertorialMetadata } from "@/lib/metadata";
-import { getRequestPageContext } from "@/lib/marketContext";
-import FaceNeckLedMaskGuide from "@/legacy-pages/FaceNeckLedMaskGuide";
+import { metadataForPath } from "@/lib/metadata";
+import FloatingHeadWarning from "@/legacy-pages/old/FloatingHeadWarning";
 
-export const metadata: Metadata = advertorialMetadata("/face-neck-led-mask-guide");
+export const metadata: Metadata = metadataForPath("/floating-head-warning");
 
-export default async function Page() {
-  const context = await getRequestPageContext();
-
-  return (
-    <>
-      <AdvertorialSeo />
-      <FaceNeckLedMaskGuide context={context} />
-    </>
-  );
+export default function Page() {
+  return <FloatingHeadWarning />;
 }

@@ -572,25 +572,12 @@
     return link ? (link.getAttribute("target") || "") : "";
   }
 
-  function navigateToBuudy(href, target) {
-    if (!href) return;
-
-    var anchorTarget = getAnchorTarget(target);
-    if (anchorTarget && anchorTarget !== "_self") {
-      var opened = window.open(href, anchorTarget, "noopener,noreferrer");
-      if (!opened) {
-        window.location.assign(href);
-      }
-      return;
-    }
-
-    window.location.assign(href);
-  }
-
   document.addEventListener(
     "pointerdown",
     function (event) {
       prepareTrackedHref(event);
+      if (isModifiedClick(event)) return;
+      markOutboundButtonLoading(event.target);
     },
     true,
   );
@@ -602,21 +589,11 @@
       if (!href) return;
       if (isModifiedClick(event)) return;
 
-      event.preventDefault();
-      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-      event.stopPropagation();
-      markOutboundButtonLoading(event.target);
-
-      try {
-        if (!hasMicrosoftAdsConsent()) {
-          setMicrosoftAdsConsent("granted");
-        }
-
-        trackBuudyOutbound(href, event.target);
-      } catch (error) {
-      } finally {
-        navigateToBuudy(href, event.target);
+      if (!hasMicrosoftAdsConsent()) {
+        setMicrosoftAdsConsent("granted");
       }
+
+      trackBuudyOutbound(href, event.target);
     },
     true,
   );

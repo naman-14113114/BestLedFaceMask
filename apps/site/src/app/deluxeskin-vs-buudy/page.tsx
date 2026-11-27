@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { AdvertorialSeo } from "@/components/seo/AdvertorialSeo";
-import { advertorialMetadata } from "@/lib/metadata";
-import { getRequestPageContext } from "@/lib/marketContext";
-import DeluxeskinComparison from "@/legacy-pages/DeluxeskinComparison";
+import { metadataForPath } from "@/lib/metadata";
+import DeluxeskinComparison from "@/legacy-pages/old/DeluxeskinComparison";
 
-export const metadata: Metadata = advertorialMetadata("/deluxeskin-vs-buudy");
+export const metadata: Metadata = metadataForPath("/deluxeskin-vs-buudy");
 
-export default async function Page() {
-  const context = await getRequestPageContext();
-
-  return (
-    <>
-      <AdvertorialSeo />
-      <DeluxeskinComparison context={context} />
-    </>
-  );
+export default function Page() {
+  return <DeluxeskinComparison />;
 }

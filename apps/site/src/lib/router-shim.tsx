@@ -1,13 +1,28 @@
-'use client';
+"use client";
 
 import NextLink from "next/link";
 import { useParams as useNextParams, usePathname, useRouter } from "next/navigation";
-import { useEffect, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ComponentProps, type ReactNode } from "react";
+
+type LegacyRouteState = {
+  pathname: string;
+  params: Record<string, string | undefined>;
+};
+
+const LegacyRouteContext = createContext<LegacyRouteState | null>(null);
 
 type LegacyLinkProps = Omit<ComponentProps<typeof NextLink>, "href"> & {
   to: string;
   children?: ReactNode;
 };
+
+export function LegacyRouterProvider({
+  pathname,
+  params,
+  children
+}: LegacyRouteState & { children: ReactNode }) {
+  return <LegacyRouteContext.Provider value={{ pathname, params }}>{children}</LegacyRouteContext.Provider>;
+}
 
 export function Link({ to, children, ...props }: LegacyLinkProps) {
   return (
@@ -22,12 +37,15 @@ export function Outlet() {
 }
 
 export function useParams<T extends Record<string, string | undefined> = Record<string, string>>() {
-  return useNextParams() as T;
+  const legacyRoute = useContext(LegacyRouteContext);
+  const nextParams = useNextParams();
+  return (legacyRoute?.params ?? nextParams) as T;
 }
 
 export function useLocation() {
+  const legacyRoute = useContext(LegacyRouteContext);
   const pathname = usePathname();
-  return { pathname };
+  return { pathname: legacyRoute?.pathname ?? pathname ?? "/" };
 }
 
 export function Navigate({ to, replace = false }: { to: string; replace?: boolean }) {

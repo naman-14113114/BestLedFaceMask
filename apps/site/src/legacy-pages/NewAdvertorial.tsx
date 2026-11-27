@@ -10,7 +10,10 @@ import {
   Play,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { GreenStarRating } from "@/components/GreenStarRating";
+import {
+  GreenStarIcon,
+  GreenStarRating,
+} from "@/components/GreenStarRating";
 import { MarketFlag } from "@/components/MarketFlag";
 import { OutboundLoader } from "@/components/OutboundLoader";
 import {
@@ -367,7 +370,7 @@ const canadaCompetitorProducts: Product[] = [
       "Higher Price Point: At <b>$382.49</b>, it is priced higher than our top pick while covering less skin area.",
     ],
     metrics: [
-      { label: "Light Coverage", value: 78 },
+      { label: "Light Effectiveness", value: 78 },
       { label: "Skin Comfort and Fit", value: 84 },
       { label: "Ease of Use", value: 82 },
       { label: "Material Quality", value: 86 },
@@ -769,10 +772,10 @@ export default function Home({
   const expertProfile = getExpertProfile(marketKey);
   const heroImage =
     market.key === "uk"
-      ? "/img/TOP 5 LED Mask UK.webp"
+      ? "/img/TOP 5 LED Mask uk.png"
       : market.key === "ca"
       ? "/img/TOP 5 LED Mask.png"
-      : "/img/TOP 5 LED Mask US.webp";
+      : "/img/TOP 5 LED Mask uk.png";
   const [isVerdictVideoPlaying, setIsVerdictVideoPlaying] = useState(false);
   const verdictVideoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -1382,14 +1385,14 @@ export default function Home({
                     controls
                     playsInline
                     preload="metadata"
-                    poster="/assets/buudy-skincare professional-verdict-poster.jpg"
+                    poster="/assets/buudy-dermatologist-verdict-poster.jpg"
                     aria-label="Product walkthrough of the Buudy 7 Colour LED Mask"
                     onPlay={() => setIsVerdictVideoPlaying(true)}
                     onPause={() => setIsVerdictVideoPlaying(false)}
                     onEnded={() => setIsVerdictVideoPlaying(false)}
                   >
                     <source
-                      src="/assets/buudy-skincare professional-verdict.mp4"
+                      src="/assets/buudy-dermatologist-verdict.mp4"
                       type="video/mp4"
                     />
                     Your browser does not support the video tag.

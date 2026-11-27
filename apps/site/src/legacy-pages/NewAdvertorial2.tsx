@@ -894,7 +894,10 @@ export default function Home({ context }: MarketContextProps) {
                     href={winnerProduct.link}
                     className="relative block w-full mb-4 group"
                   >
-                    
+                    <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700 shadow-lg ring-1 ring-emerald-100 backdrop-blur">
+                      <Award size={14} />
+                      #1 Top Pick
+                    </span>
                     <img
                       src={winnerProduct.image}
                       alt={winnerProduct.name}
@@ -1326,14 +1329,14 @@ export default function Home({ context }: MarketContextProps) {
                       controls
                       playsInline
                       preload="metadata"
-                      poster="/assets/buudy-skincare professional-verdict-poster.jpg"
+                      poster="/assets/buudy-dermatologist-verdict-poster.jpg"
                       aria-label="Product walkthrough of the Buudy 7 Colour LED Mask"
                       onPlay={() => setIsVerdictVideoPlaying(true)}
                       onPause={() => setIsVerdictVideoPlaying(false)}
                       onEnded={() => setIsVerdictVideoPlaying(false)}
                     >
                       <source
-                        src="/assets/buudy-skincare professional-verdict.mp4"
+                        src="/assets/buudy-dermatologist-verdict.mp4"
                         type="video/mp4"
                       />
                       Your browser does not support the video tag.

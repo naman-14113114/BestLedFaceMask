@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { AdvertorialSeo } from "@/components/seo/AdvertorialSeo";
-import { advertorialMetadata } from "@/lib/metadata";
-import { getRequestPageContext } from "@/lib/marketContext";
-import BrandNamePremium from "@/legacy-pages/BrandNamePremium";
+import { metadataForPath } from "@/lib/metadata";
+import BrandNamePremium from "@/legacy-pages/old/BrandNamePremium";
 
-export const metadata: Metadata = advertorialMetadata("/brand-name-premium");
+export const metadata: Metadata = metadataForPath("/brand-name-premium");
 
-export default async function Page() {
-  const context = await getRequestPageContext();
-
-  return (
-    <>
-      <AdvertorialSeo />
-      <BrandNamePremium context={context} />
-    </>
-  );
+export default function Page() {
+  return <BrandNamePremium />;
 }

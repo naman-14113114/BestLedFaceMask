@@ -191,7 +191,7 @@ export const advertorialMarkets: Record<
     productPrices: {
       buudy: {
         price: "$299",
-        originalPrice: "$749",
+        originalPrice: "$498",
         schemaPrice: "299.00",
         roundedPrice: "$299",
       },
@@ -219,7 +219,7 @@ export const advertorialMarkets: Record<
       ledTorch: "$149",
       skincareGuide: "$19",
     },
-    popupOffer: "AUD 299 instead of AUD 749",
+    popupOffer: "AUD 299 instead of AUD 498",
   },
   ca: {
     key: "ca",
@@ -240,7 +240,7 @@ export const advertorialMarkets: Record<
     productPrices: {
       buudy: {
         price: "$299",
-        originalPrice: "$649",
+        originalPrice: "$559",
         schemaPrice: "299.00",
         roundedPrice: "$299",
       },

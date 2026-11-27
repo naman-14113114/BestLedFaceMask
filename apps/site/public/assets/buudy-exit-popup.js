@@ -40,7 +40,7 @@
     {
       path: "/best-led-face-mask-au-2026",
       url: "https://au.buudy.com/products/buudy-led-mask",
-      offer: "AUD 299 instead of AUD 749",
+      offer: "AUD 299 instead of AUD 498",
     },
     {
       path: "/best-led-face-mask-ca-2026",

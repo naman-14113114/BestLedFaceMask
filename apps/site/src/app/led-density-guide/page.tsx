@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { AdvertorialSeo } from "@/components/seo/AdvertorialSeo";
-import { advertorialMetadata } from "@/lib/metadata";
-import { getRequestPageContext } from "@/lib/marketContext";
-import LedDensityGuide from "@/legacy-pages/LedDensityGuide";
+import { metadataForPath } from "@/lib/metadata";
+import LedDensityScam from "@/legacy-pages/old/LedDensityScam";
 
-export const metadata: Metadata = advertorialMetadata("/led-density-guide");
+export const metadata: Metadata = metadataForPath("/led-density-scam");
 
-export default async function Page() {
-  const context = await getRequestPageContext();
-
-  return (
-    <>
-      <AdvertorialSeo />
-      <LedDensityGuide context={context} />
-    </>
-  );
+export default function Page() {
+  return <LedDensityScam />;
 }

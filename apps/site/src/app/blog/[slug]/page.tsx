@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Layout from "@/components/Layout";
-import { articles } from "@/data/articles";
-import { blogMetadata } from "@/lib/metadata";
-import { getRequestPageContext } from "@/lib/marketContext";
-import Article from "@/legacy-pages/Article";
+import { articles } from "@/data/old/articles";
+import { metadataForPath } from "@/lib/metadata";
+import Article from "@/legacy-pages/old/Article";
+import { LegacyRouterProvider } from "@/lib/router-shim";
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -15,15 +14,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return blogMetadata(slug);
+  return metadataForPath(`/blog/${slug}`);
 }
 
-export default async function Page() {
-  const context = await getRequestPageContext();
+export default async function Page({
+  params
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
 
   return (
-    <Layout>
-      <Article context={context} />
-    </Layout>
+    <LegacyRouterProvider pathname={`/blog/${slug}`} params={{ slug }}>
+      <Article />
+    </LegacyRouterProvider>
   );
 }

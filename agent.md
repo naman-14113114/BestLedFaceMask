@@ -24,6 +24,7 @@ This file is a redacted AI handoff dossier built from readable local Codex histo
 - Preserve conversion assets. Do not remove gift cards, bundle logic, free torch offers, review blocks, images, videos, or trust badges unless requested.
 - Be implementation-ready. Sahil prefers direct fixes, exact file changes, and practical plans over vague strategy.
 - Keep secrets out of normal handoff files. Use provider/name references in docs and local environment variables for actual values.
+- Strict working-repository isolation. You are strictly NOT allowed to edit any repository or project outside the currently active repository/project. Even if Sahil asks to edit an outside repository, you must ask and re-confirm with him again before making any changes to that outside repo.
 
 ## Business Overview
 

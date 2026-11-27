@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { articles } from "@/data/articles";
+import { buudyEditorialPages } from "@/data/buudyEditorialPages";
 import { advertorialMarkets, type AdvertorialMarketKey } from "@/lib/advertorialMarkets";
 import { SITE_NAME, SITE_URL } from "@/lib/brand";
 
@@ -212,5 +213,200 @@ export async function blogMetadata(slug: string): Promise<Metadata> {
       description: article.seoDescription,
       images: [article.image]
     }
+  };
+}
+
+type RouteMetadata = {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  image?: string;
+};
+
+const defaultLedDescription =
+  "Compare the top 5 best LED face masks in the UK for 2026. Ranked for light therapy wavelengths, face & neck coverage, red light therapy, anti-ageing, wrinkles, acne and overall value.";
+
+const routeMetadata: Record<string, RouteMetadata> = {
+  "/": {
+    title: "Best LED Face Mask | Practical UK Buyer Guides",
+    description:
+      "Practical UK buyer guides with clear criteria, transparent disclosures and useful questions to consider before making a purchase.",
+    canonical: `${SITE_URL}/`
+  },
+  "/best-led-face-mask-uk-2026": {
+    title: "Best LED Face Mask UK (2026) | Top 5 Light Therapy Masks Compared",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/best-led-face-mask-uk-2026`
+  },
+  "/best-led-face-mask-uk-2026-video-test": {
+    title: "Best LED Face Mask UK (2026) | Best LED Light Therapy Mask Reviews",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/best-led-face-mask-uk-2026`,
+    noindex: true
+  },
+  "/best-led-face-mask-uk-2026-previous": {
+    title: "Best LED Face Mask UK (2026) | Best LED Light Therapy Mask Reviews",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/best-led-face-mask-uk-2026`,
+    noindex: true
+  },
+  "/best-hair-dryer-uk-2026": {
+    title: "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
+    description:
+      "Compare the top 5 best hair dryers in the UK for 2026. Ranked for fast drying speed, heat control, attachments, hair protection and value.",
+    canonical: `${SITE_URL}/best-hair-dryer-uk-2026`
+  },
+  "/dyson-vs-shark-vs-muuhu-uk": {
+    title: "Dyson vs Shark vs Muuhu UK",
+    description:
+      "Dyson vs Shark vs Muuhu UK comparison for price, attachments, styling range, protections, free gifts and best buyer fit.",
+    canonical: `${SITE_URL}/dyson-vs-shark-vs-muuhu-uk`
+  },
+  "/currentbody-skin-led-light-therapy-mask-review-uk": {
+    title: "CurrentBody vs Buudy LED Mask UK (2026 Comparison)",
+    description: "Compare CurrentBody and Buudy LED masks by UK price, wavelengths, face and neck coverage, session time, features and customer support.",
+    canonical: `${SITE_URL}/currentbody-vs-buudy`
+  },
+  "/deluxskin-led-facial-mask-review-uk": {
+    title: "DeluxeSkin vs Buudy LED Mask UK (2026)",
+    description: "Compare DeluxeSkin and Buudy LED masks by UK price, wavelengths, neck coverage, treatment format and customer support.",
+    canonical: `${SITE_URL}/deluxeskin-vs-buudy`
+  },
+  "/qure-skincare-light-therapy-mask-review-uk": {
+    title: "Qure vs Buudy LED Mask UK (2026 Comparison)",
+    description: "Compare Qure Q-Rejuvalight Pro and Buudy LED masks by price, wavelengths, session time, app features and face-and-neck coverage.",
+    canonical: `${SITE_URL}/qureskincare-vs-buudy`
+  },
+  "/theraface-mask-review-uk": {
+    title: "TheraFace Mask vs Buudy UK (2026 Comparison)",
+    description: "Compare Therabody TheraFace Mask and Buudy by UK price, LED modes, weight, vibration, coverage and customer support.",
+    canonical: `${SITE_URL}/theraface-vs-other-masks`
+  },
+  "/theraface-vs-buudy": {
+    title: "TheraFace Mask vs Buudy UK (2026 Comparison)",
+    description: "Compare Therabody TheraFace Mask and Buudy by UK price, LED modes, weight, vibration, coverage and customer support.",
+    canonical: `${SITE_URL}/theraface-vs-other-masks`
+  },
+  "/silicon-led-mask-warning-uk": {
+    title: "Are Silicone LED Masks Safe? Fit & Cleaning Guide (2026)",
+    description: "Understand flexible silicone LED mask comfort, cleaning, skin contact and fit, plus how silicone compares with rigid and open designs.",
+    canonical: `${SITE_URL}/silicone-led-mask-dangers`
+  },
+  "/floating-head-led-mask-warning-uk": {
+    title: "Face-only vs Face-and-Neck LED Masks UK (2026)",
+    description: "Compare face-only and face-and-neck LED masks by coverage, convenience, kit price and fit before choosing a UK device.",
+    canonical: `${SITE_URL}/floating-head-warning`
+  },
+  "/missing-colors-led-mask-expose-uk": {
+    title: "2 Wavelengths vs Multi-Colour LED Masks (2026 Guide)",
+    description: "Compare focused red and near-infrared LED masks with multi-colour systems, including wavelengths, modes, coverage and value.",
+    canonical: `${SITE_URL}/missing-colors-expose`
+  },
+  "/led-density-scam-uk": {
+    title: "Does LED Count Matter in a Face Mask? (2026 Guide)",
+    description: "Understand LED count, irradiance, distance, coverage and wavelength specifications before comparing light therapy face masks.",
+    canonical: `${SITE_URL}/led-density-scam`
+  },
+  "/brand-name-premium-led-mask-uk": {
+    title: "Are Premium LED Face Masks Worth It? UK 2026",
+    description: "Compare premium and value LED face masks by price, wavelengths, coverage, routine, support and value—not brand recognition alone.",
+    canonical: `${SITE_URL}/brand-name-premium`
+  },
+  "/new-advertorial": {
+    title: "Best LED Face Mask UK (2026) | Top Light Therapy Masks",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/new-advertorial`
+  },
+  "/new-led-face-mask-review-uk": {
+    title: "Best LED Face Mask UK (2026) | Top Light Therapy Masks",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/new-advertorial`
+  },
+  "/best-led-face-mask-video-review-uk": {
+    title: "Best LED Face Mask UK (2026) | Video Review",
+    description: defaultLedDescription,
+    canonical: `${SITE_URL}/best-led-face-mask-uk-2026-previous`
+  },
+  ...Object.fromEntries(
+    buudyEditorialPages.map((page) => [
+      page.path,
+      {
+        title: page.metaTitle,
+        description: page.metaDescription,
+        canonical: `${SITE_URL}${page.path}`
+      }
+    ])
+  )
+};
+
+const legalTitles: Record<string, string> = {
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Service",
+  "/disclosure": "Affiliate Disclosure",
+  "/contact": "Contact Us"
+};
+
+export function metadataForPath(pathname: string): Metadata {
+  if (pathname.startsWith("/blog/")) {
+    const slug = pathname.replace(/^\/blog\//, "");
+    const article = articles.find((item) => item.slug === slug);
+    if (article) {
+      return {
+        metadataBase: new URL(SITE_URL),
+        title: article.seoTitle,
+        description: article.seoDescription,
+        keywords: article.seoKeywords,
+        alternates: { canonical: `${SITE_URL}/blog/${article.slug}` },
+        openGraph: {
+          title: article.seoTitle,
+          description: article.seoDescription,
+          type: "article",
+          url: `${SITE_URL}/blog/${article.slug}`,
+          images: [article.image]
+        }
+      };
+    }
+  }
+
+  const legalTitle = legalTitles[pathname];
+  if (legalTitle) {
+    return {
+      metadataBase: new URL(SITE_URL),
+      title: `${legalTitle} | ${SITE_NAME}`,
+      robots: "noindex, nofollow"
+    };
+  }
+
+  const meta = routeMetadata[pathname] ?? routeMetadata["/best-led-face-mask-uk-2026"];
+  const title = meta.title;
+  const description = meta.description;
+  const canonical = meta.canonical ?? `${SITE_URL}${pathname}`;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    authors: [{ name: `${SITE_NAME} editorial team` }],
+    alternates: { canonical },
+    robots: meta.noindex ? "noindex, nofollow" : robots,
+    openGraph: {
+      title,
+      description,
+      type: pathname === "/" ? "website" : "article",
+      url: canonical,
+      siteName: SITE_NAME,
+      ...(meta.image ? { images: [meta.image] } : {})
+    },
+    ...(meta.image
+      ? {
+          twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [meta.image]
+          }
+        }
+      : {})
   };
 }
