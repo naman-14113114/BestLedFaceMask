@@ -149,11 +149,11 @@ assert(
   "outbound fallback route must use the UK Buudy product page",
 );
 assert(
-  exitPopup.includes("https://us.buudy.com/products/buudy-led-mask"),
+  exitPopup.includes("https://buudy.com/products/buudy-led-mask"),
   "exit popup CTA must support the US Buudy product page",
 );
 assert(
-  outboundInteractions.includes("https://us.buudy.com/products/buudy-led-mask"),
+  outboundInteractions.includes("https://buudy.com/products/buudy-led-mask"),
   "outbound fallback route must support the US Buudy product page",
 );
 assert(

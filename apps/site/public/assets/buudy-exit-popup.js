@@ -34,7 +34,7 @@
     },
     {
       path: "/best-led-face-mask-us-2026",
-      url: "https://us.buudy.com/products/buudy-led-mask",
+      url: "https://buudy.com/products/buudy-led-mask",
       offer: "USD 199 instead of USD 499",
     },
     {

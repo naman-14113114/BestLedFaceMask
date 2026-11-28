@@ -20,7 +20,7 @@
     "utm_content",
   ];
   var GLOBAL_BUUDY_LED_MASK_URL = "https://buudy.com/products/buudy-led-mask";
-  var US_BUUDY_LED_MASK_URL = "https://us.buudy.com/products/buudy-led-mask";
+  var US_BUUDY_LED_MASK_URL = "https://buudy.com/products/buudy-led-mask";
   var UK_BUUDY_LED_MASK_URL = "https://www.buudy.co.uk/products/buudy-led-mask";
   var AU_BUUDY_LED_MASK_URL = "https://au.buudy.com/products/buudy-led-mask";
   var CA_BUUDY_LED_MASK_URL = "https://ca.buudy.com/products/buudy-led-mask";
